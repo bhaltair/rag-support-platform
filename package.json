@@ -1,0 +1,20 @@
+{
+  "name": "rag-support-platform",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm --filter @rag-support/shared build && pnpm --filter @rag-support/rag build && pnpm --parallel dev",
+    "dev:web": "pnpm --filter @rag-support/web dev",
+    "dev:api": "pnpm --filter @rag-support/api start:dev",
+    "dev:worker": "pnpm --filter @rag-support/worker dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "db:generate": "pnpm --filter @rag-support/api prisma generate",
+    "db:migrate": "pnpm --filter @rag-support/api prisma migrate dev --name init",
+    "db:seed": "pnpm --filter @rag-support/shared build && pnpm --filter @rag-support/rag build && pnpm --filter @rag-support/api seed"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

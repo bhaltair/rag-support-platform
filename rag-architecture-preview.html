@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaaS RAG Customer Support Platform</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5f6c7b;
+      --line: #d8dee8;
+      --panel: #ffffff;
+      --bg: #f5f7fb;
+      --accent: #1f8a70;
+      --accent-2: #2f6fed;
+      --warn: #bf6b04;
+      --soft: #edf8f5;
+      --soft-blue: #eef4ff;
+      --soft-warn: #fff5e6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 24px 44px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: 0;
+    }
+    .subtitle {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+    .lane {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 360px;
+    }
+    .lane h2 {
+      margin: 0 0 14px;
+      font-size: 16px;
+    }
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .box strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    .box span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .accent { background: var(--soft); border-color: #b7ded4; }
+    .blue { background: var(--soft-blue); border-color: #c8d9ff; }
+    .warn { background: var(--soft-warn); border-color: #ffd899; }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .step {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 92px;
+    }
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -10px;
+      top: 45px;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid var(--muted);
+      border-right: 2px solid var(--muted);
+      transform: rotate(45deg);
+    }
+    .step b {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 10px;
+    }
+    @media (max-width: 900px) {
+      .grid, .flow { grid-template-columns: 1fr; }
+      .step::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SaaS 客服智能知识库平台</h1>
+    <p class="subtitle">目标：做一个可本地运行、能写进简历的 RAG + Agent 全栈项目。重点不是堆概念，而是把客服知识库的上传、索引、检索、回答、转人工和运营闭环做完整。</p>
+
+    <section class="grid" aria-label="architecture lanes">
+      <div class="lane">
+        <h2>前端 Next.js</h2>
+        <div class="box accent"><strong>客服问答台</strong><span>多轮对话、引用来源、置信度提示、转工单入口</span></div>
+        <div class="box"><strong>知识库后台</strong><span>上传文档、查看解析状态、版本、标签、禁用/启用</span></div>
+        <div class="box"><strong>运营评估页</strong><span>测试问题集、命中来源、回答质量、失败样例</span></div>
+      </div>
+
+      <div class="lane">
+        <h2>NestJS API</h2>
+        <div class="box blue"><strong>Chat API</strong><span>会话、流式回答、引用拼装、错误兜底</span></div>
+        <div class="box"><strong>Knowledge API</strong><span>文档 CRUD、上传、元数据、权限边界</span></div>
+        <div class="box warn"><strong>Ticket API</strong><span>低置信度升级、生成摘要、模拟客服工单</span></div>
+      </div>
+
+      <div class="lane">
+        <h2>RAG / Agent</h2>
+        <div class="box accent"><strong>Retrieval Pipeline</strong><span>清洗、切片、embedding、hybrid search、rerank</span></div>
+        <div class="box blue"><strong>Agent Tools</strong><span>knowledgeSearch、planEscalation、createTicket</span></div>
+        <div class="box"><strong>Evaluation</strong><span>固定问答集、引用覆盖率、无答案识别、延迟统计</span></div>
+      </div>
+
+      <div class="lane">
+        <h2>基础设施</h2>
+        <div class="box"><strong>PostgreSQL + pgvector</strong><span>业务数据、文档 chunks、向量索引</span></div>
+        <div class="box"><strong>Redis + BullMQ</strong><span>异步解析、重试、任务状态</span></div>
+        <div class="box"><strong>Docker Compose</strong><span>一键启动、示例数据、README 演示路径</span></div>
+      </div>
+    </section>
+
+    <section class="flow" aria-label="rag flow">
+      <div class="step"><b>1. 上传文档</b><p>产品手册、FAQ、故障排查、套餐说明进入知识库后台。</p></div>
+      <div class="step"><b>2. 异步索引</b><p>Worker 解析、切片、生成 embedding，写入 pgvector。</p></div>
+      <div class="step"><b>3. 用户提问</b><p>Chat API 进行 query rewrite，检索候选文档片段。</p></div>
+      <div class="step"><b>4. Agent 决策</b><p>高置信度直接回答；低置信度规划升级路径。</p></div>
+      <div class="step"><b>5. 运营闭环</b><p>记录失败问题，创建工单或补充知识库，评估质量。</p></div>
+    </section>
+
+    <div class="legend">
+      <span class="pill">简历关键词：Next.js</span>
+      <span class="pill">NestJS</span>
+      <span class="pill">PostgreSQL / pgvector</span>
+      <span class="pill">BullMQ</span>
+      <span class="pill">RAG</span>
+      <span class="pill">Agent tools</span>
+      <span class="pill">Evaluation</span>
+    </div>
+  </main>
+</body>
+</html>
